@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teczka Sprawy RSD-412/26 – Podpowiedzi</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
+  body { background: #2c2825; color: #1f1d1a; min-height: 100vh; padding: 20px 14px; display: flex; justify-content: center; align-items: center; }
+  .dossier { background: #e6d5b8; border: 2px solid #bfa882; border-radius: 6px 14px 6px 6px; width: 100%; max-width: 500px; padding: 24px 18px; box-shadow: 0 18px 36px rgba(0,0,0,0.55); position: relative; }
+  .tab { position: absolute; top: -14px; left: 18px; background: #e6d5b8; border: 2px solid #bfa882; border-bottom: none; padding: 2px 12px; font-size: 0.72rem; font-weight: bold; border-radius: 6px 6px 0 0; color: #5c554b; }
+  .hdr { border-bottom: 2px double #8c7858; padding-bottom: 12px; margin-bottom: 18px; text-align: center; }
+  .stamp { display: inline-block; border: 2px solid #991b1b; color: #991b1b; font-weight: bold; font-size: 0.75rem; padding: 2px 8px; letter-spacing: 1px; transform: rotate(-1.5deg); margin-bottom: 8px; }
+  .hdr h1 { font-size: 1.05rem; text-transform: uppercase; }
+  .hdr p { font-size: 0.78rem; color: #5c554b; margin-top: 4px; }
+  .note { background: #faf6ee; border-left: 4px solid #991b1b; padding: 12px; font-size: 0.84rem; line-height: 1.45; margin-bottom: 16px; }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .f-btn { background: #faf6ee; border: 1.5px solid #9c8867; border-left: 8px solid #786649; border-radius: 4px; padding: 16px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .f-btn:hover { background: #f0e6d2; border-left-color: #991b1b; }
+  .f-btn .t { font-size: 1rem; font-weight: bold; text-transform: uppercase; display: block; }
+  .f-btn .s { font-size: 0.78rem; color: #5c554b; margin-top: 3px; display: block; }
+  .f-btn .arr { font-size: 1.2rem; font-weight: bold; color: #991b1b; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .back { background: #faf6ee; border: 1px solid #8c7858; padding: 6px 12px; font-size: 0.8rem; font-weight: bold; border-radius: 4px; cursor: pointer; }
+  .back:hover { background: #cbb288; }
+  .badge { font-size: 0.78rem; font-weight: bold; color: #991b1b; text-transform: uppercase; }
+  .t-hdr { background: #d4be98; border: 1px solid #9c8867; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+  .t-hdr h2 { font-size: 0.95rem; text-transform: uppercase; }
+  .t-hdr p { font-size: 0.78rem; color: #5c554b; margin-top: 2px; }
+  details { background: #faf6ee; border: 1px solid #b5a180; border-radius: 4px; margin-bottom: 10px; padding: 11px 14px; }
+  summary { cursor: pointer; font-weight: bold; font-size: 0.86rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "[ + ]"; color: #991b1b; margin-left: 8px; }
+  details[open] summary::after { content: "[ - ]"; }
+  details p { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #b5a180; font-size: 0.84rem; line-height: 1.5; }
+  details.final { border-left: 4px solid #991b1b; }
+  .ftr { margin-top: 16px; text-align: center; font-size: 0.72rem; color: #5c554b; border-top: 1px solid #b5a180; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="dossier">
+  <div class="tab">AKT. NR RSD-412/26</div>
+  <div class="hdr">
+    <div class="stamp">POUFNE • KMP TARNÓW</div>
+    <h1>Podpowiedzi / Pytania Kontrolne Dostępu</h1>
+    <p>Sprawa kryptonim: „Łza Carowej”</p>
+  </div>
+
+  <!-- EKRAN GŁÓWNY -->
+  <div id="home">
+    <div class="note">Wybierz odpowiedni tom akt, aby wyświetlić pytania kontrolne przed otwarciem kolejnej koperty.</div>
+    <div class="list">
+      <button type="button" class="f-btn" onclick="show('tom2')">
+        <div><span class="t">📁 Teczka Sprawy – Tom II</span><span class="s">Pytania przed otwarciem Koperty nr 2</span></div>
+        <span class="arr">➔</span>
+      </button>
+      <button type="button" class="f-btn" onclick="show('tom3')">
+        <div><span class="t">📁 Teczka Sprawy – Tom III</span><span class="s">Pytania przed otwarciem Koperty nr 3</span></div>
+        <span class="arr">➔</span>
+      </button>
+      <button type="button" class="f-btn" onclick="show('tom4')">
+        <div><span class="t">📁 Teczka Sprawy – Tom IV</span><span class="s">Pytania przed otwarciem Koperty nr 4 (Finał)</span></div>
+        <span class="arr">➔</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOM II -->
+  <div id="tom2" style="display:none;">
+    <div class="nav"><button type="button" class="back" onclick="show('home')">← Cofnij</button><span class="badge">Tom II (Koperta 2)</span></div>
+    <div class="t-hdr"><h2>Pytania kontrolne – Etap I</h2><p>Kliknij pytanie, aby rozwinąć wskazówkę.</p></div>
+    <details><summary>Pytanie 1: Kiedy i na jakim odcinku był atak?</summary><p>Rozmowa dr. Zaremby z żoną zakończyła się o <strong>18:32</strong>, tuż po odjeździe z ostatniej stacji przed Tarnowem (<strong>Tuchów</strong>, odj. 18:30). Konwojent był wtedy w WARS-ie (paragony z 18:36 i 18:52). Atak nastąpił między <strong>18:32 a 18:57</strong> za Tuchowem.</p></details>
+    <details><summary>Pytanie 2: Czy łup opuścił pociąg na stacji?</summary><p>Nie. Od Tuchowa (18:30) aż do zatrzymania o 18:59 nie było żadnego postoju (przez remontowany Tarnów skład przejechał bez zatrzymania o 18:50–18:52). Rewizja wykluczyła też ukrycie klejnotu w pociągu.</p></details>
+    <details><summary>Pytanie 3: Jak naszyjnik opuścił skład?</summary><p>W koszu tylnej toalety WC 2 znaleziono opakowanie po boi pływackiej Nabaiji, a jedynym odblokowanym oknem uchylnym w wagonie było okno w WC 2. Łup zamknięto w nadmuchiwanej boi i wyrzucono podczas jazdy.</p></details>
+    <details class="final"><summary>Pełne rozwiązanie Etapu I</summary><p>Po Tarnowie (18:50–18:52) pociąg jechał ze średnią prędkością <strong>85 km/h</strong>. Po ok. 4,5–5 min (ok. <strong>18:54</strong>, km 71,2 linii 91) mijał <strong>most kolejowy nad Dunajcem w Bogumiłowicach</strong> — tam wyrzucono boję dla wspólnika. Możesz otworzyć <strong>Kopertę nr 2</strong>.</p></details>
+  </div>
+
+  <!-- TOM III -->
+  <div id="tom3" style="display:none;">
+    <div class="nav"><button type="button" class="back" onclick="show('home')">← Cofnij</button><span class="badge">Tom III (Koperta 3)</span></div>
+    <div class="t-hdr"><h2>Pytania kontrolne – Etap II</h2><p>Kliknij pytanie, aby rozwinąć wskazówkę.</p></div>
+    <details><summary>Pytanie 1: Kto współpracował ze wspólnikiem?</summary><p>W telefonie <strong>Marty Kowalskiej</strong> odzyskano usunięty czat WhatsApp z bratem <strong>Łukaszem Kowalskim</strong> (ratownikiem WOPR z Tarnowa z pontonem): <em>„Wszystko gotowe, jestem na pozycji”</em>. Marta jako agentka ubezpieczeniowa znała też kod walizki.</p></details>
+    <details><summary>Pytanie 2: Jaki jest kod PIN do Dowodu nr 4?</summary><p>W czacie Łukasz napisał: <em>„ok pamiętaj działa na Twoje imię :)”</em>. Litery imienia <strong>MARTA</strong> na klawiaturze numerycznej telefonu (M=6, A=2, R=7, T=8, A=2) dają PIN: <strong>62782</strong>.</p></details>
+    <details class="final"><summary>Pełne rozwiązanie Etapu II</summary><p>SMS od „L.” z 19:15 wskazuje: <em>„Towar wyłowiony i zakopany tuż za środkową z trzech białych studni nad brzegiem”</em>. Przy Małej Elektrowni Wodnej (MEW) Ostrów (na północ w dół Dunajca od mostu) znajdują się trzy białe studnie (środkowa: <strong>50.016488, 20.895952</strong>). Możesz otworzyć <strong>Kopertę nr 3</strong>.</p></details>
+  </div>
+
+  <!-- TOM IV -->
+  <div id="tom4" style="display:none;">
+    <div class="nav"><button type="button" class="back" onclick="show('home')">← Cofnij</button><span class="badge">Tom IV (Koperta 4)</span></div>
+    <div class="t-hdr"><h2>Pytania kontrolne – Etap III</h2><p>Kliknij pytanie, aby rozwinąć wskazówkę.</p></div>
+    <details><summary>Pytanie 1: Jak odczytać zmienne x i y w liście?</summary><p>Wskazówka: <em>„Pomyśl ciepło, bardzo ciepło o tym liście, a znajdziesz x i y”</em>. Ogrzanie dolnej części kartki (np. nad świeczką lub żelazkiem) ujawnia napis atramentem sympatycznym: <strong>x = 26</strong> oraz <strong>y = 21</strong>.</p></details>
+    <details><summary>Pytanie 2: Jak obliczyć nowe współrzędne?</summary><p>Podstaw x=26, y=21 do wzorów startując z <code>N 50.016488, E 20.895952</code>:<br><code>N: 50.016488 + (26² + 21)/1000 = 50.713488</code><br><code>E: 20.895952 + (26 + 21²)/1000 = 21.362952</code></p></details>
+    <details class="final"><summary>Pełne rozwiązanie Etapu III (Finał)</summary><p>Współrzędne <strong>50.713488, 21.362952</strong> wskazują wejście <strong>Zamku Krzyżtopór</strong> w Ujeździe. <em>„Puste oko czasu, wysoko nad toporem”</em> to okrągła wnęka po zegarze na szczycie wieży bramnej zamku. Możesz otworzyć <strong>Kopertę nr 4</strong>.</p></details>
+  </div>
+
+  <div class="ftr">Komenda Miejska Policji w Tarnowie • Wydział Kryminalny</div>
+</div>
+
+<script>
+  function show(id) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('tom2').style.display = 'none';
+    document.getElementById('tom3').style.display = 'none';
+    document.getElementById('tom4').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+    var dets = document.getElementsByTagName('details');
+    for (var i = 0; i < dets.length; i++) {
+      dets[i].removeAttribute('open');
+    }
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
